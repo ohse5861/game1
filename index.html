@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Racing Game</title>
+  <style>
+    html, body { height: 100%; }
+    body { margin: 0; background: #111; color: #fff; font-family: system-ui, sans-serif; }
+    #game { display: block; width: 100vw; height: 100vh; }
+    .ui { position: fixed; left: 12px; top: 12px; pointer-events: none; }
+    .panel { background: rgba(0,0,0,0.5); padding: 10px 12px; border-radius: 10px; backdrop-filter: blur(3px); }
+    .stat { margin-bottom: 6px; font-weight: 600; }
+    .bar { width: 220px; height: 8px; background: rgba(255,255,255,0.15); border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: #3ec24d; transition: width 80ms linear; }
+    .controls { margin-top: 6px; font-size: 12px; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="ui">
+    <div class="panel">
+      <div class="stat">Speed <span id="speedVal">0</span> km/h</div>
+      <div class="stat">Gear <span id="gearVal">1</span></div>
+      <div class="bar"><div class="bar-fill" id="throttleFill"></div></div>
+      <div class="controls">W 가속 · S 브레이크/후진 · A/D 조향</div>
+    </div>
+  </div>
+  <script src="main.js" defer></script>
+</body>
+</html>
